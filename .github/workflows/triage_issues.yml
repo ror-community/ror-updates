@@ -31,7 +31,16 @@ permissions:
 jobs:
   triage:
     runs-on: ubuntu-latest
+    env:
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
     steps:
+      - name: Validate OpenAI model
+        run: |
+          if [[ -z "${OPENAI_MODEL//[[:space:]]/}" ]]; then
+            echo "::error::Set the OPENAI_MODEL repository variable in Settings > Secrets and variables > Actions > Variables."
+            exit 1
+          fi
+
       - name: Checkout specific script version
         uses: actions/checkout@v4
         with:

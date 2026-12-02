@@ -23,14 +23,6 @@ on:
         required: false
         type: boolean
         default: false
-      model:
-        description: 'AI model to use for formatting (gemini or openai)'
-        required: false
-        type: choice
-        options:
-          - gemini
-          - openai
-        default: gemini
 
 permissions:
   issues: write
@@ -39,7 +31,16 @@ permissions:
 jobs:
   format-issues:
     runs-on: ubuntu-latest
+    env:
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
     steps:
+      - name: Validate OpenAI model
+        run: |
+          if [[ -z "${OPENAI_MODEL//[[:space:]]/}" ]]; then
+            echo "::error::Set the OPENAI_MODEL repository variable in Settings > Secrets and variables > Actions > Variables."
+            exit 1
+          fi
+
       - name: Checkout specific script version from curation_ops
         uses: actions/checkout@v4
         with:
@@ -112,11 +113,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.BOT_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           REPO_PATH: ${{ github.repository }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
-          MODEL: ${{ github.event.inputs.model || 'gemini' }}
+          MODEL: openai
         run: |
           # Determine which issues to process
           if [ "${{ github.event_name }}" = "schedule" ]; then
