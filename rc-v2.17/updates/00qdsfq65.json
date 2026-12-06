@@ -1,0 +1,112 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1963,
+  "external_ids": [
+    {
+      "all": [
+        "501100003653"
+      ],
+      "preferred": null,
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.415482.e"
+      ],
+      "preferred": "grid.415482.e",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0004 0647 4899"
+      ],
+      "preferred": null,
+      "type": "isni"
+    }
+  ],
+  "id": "https://ror.org/00qdsfq65",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.nih.go.kr/eng/"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%A6%BD%EB%B3%B4%EA%B1%B4%EC%97%B0%EA%B5%AC%EC%9B%90"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "43",
+        "country_subdivision_name": "North Chungcheong",
+        "lat": 36.63722,
+        "lng": 127.48972,
+        "name": "Cheongju-si"
+      },
+      "geonames_id": 1845604
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "KNIH"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Korea National Institute of Health"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "국립보건연구원"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "alias"
+      ],
+      "value": "국립보건원"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Korea Disease Control and Prevention Agency",
+      "type": "parent",
+      "id": "https://ror.org/04jgeq066"
+    },
+    {
+      "label": "Ministry of Health and Welfare",
+      "type": "related",
+      "id": "https://ror.org/00vxgjw72"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "government"
+  ]
+}

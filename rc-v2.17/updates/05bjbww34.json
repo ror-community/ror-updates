@@ -1,0 +1,132 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1967,
+  "external_ids": [
+    {
+      "all": [
+        "501100003664"
+      ],
+      "preferred": null,
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.418977.4"
+      ],
+      "preferred": "grid.418977.4",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0000 9151 8497"
+      ],
+      "preferred": null,
+      "type": "isni"
+    },
+    {
+      "all": [
+        "Q483273"
+      ],
+      "preferred": null,
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/05bjbww34",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.forest.go.kr/kfsweb/kfs/idx/Index.do"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://en.wikipedia.org/wiki/Korea_Forest_Service"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "30",
+        "country_subdivision_name": "Daejeon",
+        "lat": 36.34913,
+        "lng": 127.38493,
+        "name": "Daejeon"
+      },
+      "geonames_id": 1835235
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "KFS"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Korea Forest Service"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "산림청"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "National Institute of Forestry Science",
+      "type": "child",
+      "id": "https://ror.org/01hyb4h74"
+    },
+    {
+      "label": "Korea National Arboretum",
+      "type": "child",
+      "id": "https://ror.org/02q3j1823"
+    },
+    {
+      "label": "Ministry of Agriculture, Food and Rural Affairs",
+      "type": "parent",
+      "id": "https://ror.org/009g8rq41"
+    },
+    {
+      "label": "Korea Forestry Promotion Institute",
+      "type": "child",
+      "id": "https://ror.org/03a7nrq68"
+    },
+    {
+      "label": "National Forest Seed and Variety Center",
+      "type": "child",
+      "id": "https://ror.org/059247k55"
+    },
+    {
+      "label": "Korea Forest Welfare Institute",
+      "type": "child",
+      "id": "https://ror.org/03823pe59"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "government"
+  ]
+}

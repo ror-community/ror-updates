@@ -1,0 +1,150 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1999,
+  "external_ids": [
+    {
+      "all": [
+        "501100003602"
+      ],
+      "preferred": null,
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.454168.a"
+      ],
+      "preferred": "grid.454168.a",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0001 2109 5369"
+      ],
+      "preferred": null,
+      "type": "isni"
+    },
+    {
+      "all": [
+        "Q488764"
+      ],
+      "preferred": null,
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/0435dvj48",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.khs.go.kr/"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://en.wikipedia.org/wiki/Korea_Heritage_Service"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "30",
+        "country_subdivision_name": "Daejeon",
+        "lat": 36.34913,
+        "lng": 127.38493,
+        "name": "Daejeon"
+      },
+      "geonames_id": 1835235
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "CHA"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "alias"
+      ],
+      "value": "Cultural Heritage Administration"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "alias"
+      ],
+      "value": "Cultural Properties Administration"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "acronym"
+      ],
+      "value": "KHS"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "label",
+        "ror_display"
+      ],
+      "value": "Korea Heritage Service"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "국가유산청"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "alias"
+      ],
+      "value": "문화재청"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "National Research Institute of Cultural Heritage",
+      "type": "child",
+      "id": "https://ror.org/01xz9k981"
+    },
+    {
+      "label": "Korea Heritage Agency",
+      "type": "child",
+      "id": "https://ror.org/03fb52117"
+    },
+    {
+      "label": "National Palace Museum of Korea",
+      "type": "child",
+      "id": "https://ror.org/04bdkqc57"
+    },
+    {
+      "label": "National Intangible Heritage Center",
+      "type": "child",
+      "id": "https://ror.org/03ha6tm23"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "government"
+  ]
+}

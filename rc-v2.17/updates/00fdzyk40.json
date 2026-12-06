@@ -1,0 +1,109 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [
+    "khidi.or.kr"
+  ],
+  "established": 1999,
+  "external_ids": [
+    {
+      "all": [
+        "501100003710"
+      ],
+      "preferred": null,
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.453028.8"
+      ],
+      "preferred": "grid.453028.8",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0001 0098 1097"
+      ],
+      "preferred": null,
+      "type": "isni"
+    },
+    {
+      "all": [
+        "Q30296538"
+      ],
+      "preferred": null,
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/00fdzyk40",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.khidi.or.kr/eps"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B5%AD%EB%B3%B4%EA%B1%B4%EC%82%B0%EC%97%85%EC%A7%84%ED%9D%A5%EC%9B%90"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "43",
+        "country_subdivision_name": "North Chungcheong",
+        "lat": 36.63722,
+        "lng": 127.48972,
+        "name": "Cheongju-si"
+      },
+      "geonames_id": 1845604
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "KHIDI"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Korea Health Industry Development Institute"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "한국보건산업진흥원"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Ministry of Health and Welfare",
+      "type": "parent",
+      "id": "https://ror.org/00vxgjw72"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "government"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [
+    "kongju.ac.kr"
+  ],
+  "established": 1948,
+  "external_ids": [
+    {
+      "all": [
+        "501100002510"
+      ],
+      "preferred": null,
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.411118.c"
+      ],
+      "preferred": "grid.411118.c",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0004 0647 1065"
+      ],
+      "preferred": null,
+      "type": "isni"
+    },
+    {
+      "all": [
+        "Q482673"
+      ],
+      "preferred": null,
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/0373nm262",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.kongju.ac.kr/eng/index..do"
+    },
+    {
+      "type": "wikipedia",
+      "value": "http://en.wikipedia.org/wiki/Kongju_National_University"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "44",
+        "country_subdivision_name": "Chungcheongnam-do",
+        "lat": 36.45556,
+        "lng": 127.12472,
+        "name": "Gongju"
+      },
+      "geonames_id": 1842616
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "KNU"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Kongju National University"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "alias"
+      ],
+      "value": "공주대학교"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "국립공주대학교"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Kongju National University Yesan Campus",
+      "type": "child",
+      "id": "https://ror.org/03zxxv915"
+    },
+    {
+      "label": "Kongju National University Okryong Campus",
+      "type": "child",
+      "id": "https://ror.org/05j553n77"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "education",
+    "funder"
+  ]
+}

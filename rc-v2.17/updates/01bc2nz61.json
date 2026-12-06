@@ -1,0 +1,101 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": null,
+  "external_ids": [
+    {
+      "all": [
+        "100020380"
+      ],
+      "preferred": "100020380",
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.490866.5"
+      ],
+      "preferred": "grid.490866.5",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0004 8495 0707"
+      ],
+      "preferred": "0000 0004 8495 0707",
+      "type": "isni"
+    },
+    {
+      "all": [
+        "Q50037482"
+      ],
+      "preferred": "Q50037482",
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/01bc2nz61",
+  "links": [
+    {
+      "type": "website",
+      "value": "http://www.jaseng.org/"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://ko.wikipedia.org/wiki/%EC%9E%90%EC%83%9D%EC%9D%98%EB%A3%8C%EC%9E%AC%EB%8B%A8"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "11",
+        "country_subdivision_name": "Seoul",
+        "lat": 37.566,
+        "lng": 126.9784,
+        "name": "Seoul"
+      },
+      "geonames_id": 1835848
+    }
+  ],
+  "names": [
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Jaseng Medical Foundation"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "자생의료재단"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Jaseng Hospital of Korean Medicine",
+      "type": "child",
+      "id": "https://ror.org/04m5b7294"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "healthcare",
+    "nonprofit"
+  ]
+}

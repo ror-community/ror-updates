@@ -1,0 +1,94 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1961,
+  "external_ids": [
+    {
+      "all": [
+        "501100020621"
+      ],
+      "preferred": "501100020621",
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.490561.f"
+      ],
+      "preferred": "grid.490561.f",
+      "type": "grid"
+    }
+  ],
+  "id": "https://ror.org/04y7ajp38",
+  "links": [
+    {
+      "type": "website",
+      "value": "http://www.cmcbaoro.or.kr/eng/"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "11",
+        "country_subdivision_name": "Seoul",
+        "lat": 37.566,
+        "lng": 126.9784,
+        "name": "Seoul"
+      },
+      "geonames_id": 1835848
+    }
+  ],
+  "names": [
+    {
+      "lang": "en",
+      "types": [
+        "label"
+      ],
+      "value": "St. Paul's Hospital"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "label",
+        "ror_display"
+      ],
+      "value": "The Catholic University of Korea St. Paul's Hospital"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "가톨릭대학교 성바오로병원"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "The Catholic University of Korea Catholic Medical Center",
+      "type": "parent",
+      "id": "https://ror.org/03qg6r976"
+    },
+    {
+      "label": "The Catholic University of Korea Eunpyeong St. Mary's Hospital",
+      "type": "successor",
+      "id": "https://ror.org/02z7ccn69"
+    }
+  ],
+  "status": "inactive",
+  "types": [
+    "funder",
+    "healthcare"
+  ]
+}

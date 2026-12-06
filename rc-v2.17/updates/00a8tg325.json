@@ -1,0 +1,120 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [
+    "kirams.re.kr"
+  ],
+  "established": 1963,
+  "external_ids": [
+    {
+      "all": [
+        "501100008003"
+      ],
+      "preferred": null,
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.415464.6"
+      ],
+      "preferred": "grid.415464.6",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0000 9489 1588"
+      ],
+      "preferred": null,
+      "type": "isni"
+    }
+  ],
+  "id": "https://ror.org/00a8tg325",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.kirams.re.kr/kirams/"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B5%AD%EC%9B%90%EC%9E%90%EB%A0%A5%EC%9D%98%ED%95%99%EC%9B%90"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "11",
+        "country_subdivision_name": "Seoul",
+        "lat": 37.566,
+        "lng": 126.9784,
+        "name": "Seoul"
+      },
+      "geonames_id": 1835848
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "KIRAMS"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "label",
+        "ror_display"
+      ],
+      "value": "Korea Institute of Radiological & Medical Sciences"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "label"
+      ],
+      "value": "Korea Institute of Radiological and Medical Sciences"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "한국원자력의학원"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Ministry of Science and ICT",
+      "type": "parent",
+      "id": "https://ror.org/01wpjm123"
+    },
+    {
+      "label": "Dongnam Institute of Radiological & Medical Sciences",
+      "type": "child",
+      "id": "https://ror.org/055fmxa32"
+    },
+    {
+      "label": "Korea Cancer Center Hospital",
+      "type": "child",
+      "id": "https://ror.org/01s3m2p04"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "facility",
+    "funder",
+    "healthcare"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1980,
+  "external_ids": [
+    {
+      "all": [
+        "501100002464"
+      ],
+      "preferred": null,
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.411942.b"
+      ],
+      "preferred": "grid.411942.b",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0004 1790 9085"
+      ],
+      "preferred": null,
+      "type": "isni"
+    },
+    {
+      "all": [
+        "Q5208190"
+      ],
+      "preferred": null,
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/045wr3278",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.dhu.ac.kr/foreign/index.htm"
+    },
+    {
+      "type": "wikipedia",
+      "value": "http://en.wikipedia.org/wiki/Daegu_Haany_University"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "47",
+        "country_subdivision_name": "Gyeongsangbuk-do",
+        "lat": 35.82333,
+        "lng": 128.73778,
+        "name": "Gyeongsan-si"
+      },
+      "geonames_id": 1841598
+    }
+  ],
+  "names": [
+    {
+      "lang": "en",
+      "types": [
+        "acronym"
+      ],
+      "value": "DHU"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Daegu Haany University"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "대구한의대학교"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "alias"
+      ],
+      "value": "대한대"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Daegu Haany University Medical Center",
+      "type": "child",
+      "id": "https://ror.org/0299nd731"
+    },
+    {
+      "label": "Daegu Haany University Osung Campus",
+      "type": "child",
+      "id": "https://ror.org/029r2ny75"
+    },
+    {
+      "label": "Daegu Haany University Innovation Campus",
+      "type": "child",
+      "id": "https://ror.org/02z3x4v80"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "education",
+    "funder"
+  ]
+}

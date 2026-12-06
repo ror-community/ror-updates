@@ -1,0 +1,100 @@
+{
+  "admin": {
+    "created": {
+      "date": "2023-05-11",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1922,
+  "external_ids": [
+    {
+      "all": [
+        "100016811"
+      ],
+      "preferred": "100016811",
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "0000 0004 6011 5563"
+      ],
+      "preferred": "0000 0004 6011 5563",
+      "type": "isni"
+    }
+  ],
+  "id": "https://ror.org/01hyb4h74",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://eng-nifos.forest.go.kr/kfsweb/kfs/subIdx/Index.do?mn=UEFR"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%A6%BD%EC%82%B0%EB%A6%BC%EA%B3%BC%ED%95%99%EC%9B%90"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "11",
+        "country_subdivision_name": "Seoul",
+        "lat": 37.566,
+        "lng": 126.9784,
+        "name": "Seoul"
+      },
+      "geonames_id": 1835848
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "NIFOS"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "alias"
+      ],
+      "value": "National Institute of Forest Science, South Korea"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "National Institute of Forestry Science"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "국립산림과학원"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Korea Forest Service",
+      "type": "parent",
+      "id": "https://ror.org/05bjbww34"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "government"
+  ]
+}

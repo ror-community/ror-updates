@@ -1,0 +1,104 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [
+    "knps.or.kr"
+  ],
+  "established": 1987,
+  "external_ids": [
+    {
+      "all": [
+        "grid.484409.5"
+      ],
+      "preferred": "grid.484409.5",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0001 2108 3181"
+      ],
+      "preferred": null,
+      "type": "isni"
+    }
+  ],
+  "id": "https://ror.org/005gp3d85",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.knps.or.kr/portal/main.do"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%9B%90%EA%B3%B5%EB%8B%A8"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "42",
+        "country_subdivision_name": "Gangwon-do",
+        "lat": 37.35139,
+        "lng": 127.94528,
+        "name": "Wŏnju"
+      },
+      "geonames_id": 1833105
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "KNPS"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Korea National Park Service"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "국립공원공단"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Ministry of Environment",
+      "type": "parent",
+      "id": "https://ror.org/04xmt0833"
+    },
+    {
+      "label": "Korea National Park Service National Park Research Institute",
+      "type": "child",
+      "id": "https://ror.org/01k6hdq89"
+    },
+    {
+      "label": "Korea National Park Institute for Wildlife Conservation",
+      "type": "child",
+      "id": "https://ror.org/0067tx938"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "government"
+  ]
+}

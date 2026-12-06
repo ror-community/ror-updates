@@ -1,0 +1,145 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1948,
+  "external_ids": [
+    {
+      "all": [
+        "501100003559"
+      ],
+      "preferred": null,
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.453392.a"
+      ],
+      "preferred": "grid.453392.a",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "Q488542"
+      ],
+      "preferred": null,
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/05hfet039",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.mnd.go.kr/sites/mndEN/index.do"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://en.wikipedia.org/wiki/Ministry_of_National_Defense_(South_Korea)"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "11",
+        "country_subdivision_name": "Seoul",
+        "lat": 37.566,
+        "lng": 126.9784,
+        "name": "Seoul"
+      },
+      "geonames_id": 1835848
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "MND"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Ministry of National Defense"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "대한민국 국방부"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Military Manpower Administration",
+      "type": "child",
+      "id": "https://ror.org/01ckass20"
+    },
+    {
+      "label": "Korea Institute for Defense Analyses",
+      "type": "child",
+      "id": "https://ror.org/01em4e880"
+    },
+    {
+      "label": "Defense Acquisition Program Administration",
+      "type": "child",
+      "id": "https://ror.org/04bjg9m96"
+    },
+    {
+      "label": "Government of the Republic of Korea",
+      "type": "parent",
+      "id": "https://ror.org/019xm3p48"
+    },
+    {
+      "label": "Republic of Korea Army",
+      "type": "child",
+      "id": "https://ror.org/0331rkj73"
+    },
+    {
+      "label": "Korea Armed Forces Nursing Academy",
+      "type": "child",
+      "id": "https://ror.org/04dvxqb33"
+    },
+    {
+      "label": "Armed Forces Medical Command",
+      "type": "child",
+      "id": "https://ror.org/01t8z4g46"
+    },
+    {
+      "label": "Military History Institute, MND",
+      "type": "child",
+      "id": "https://ror.org/02j50k657"
+    },
+    {
+      "label": "Republic of Korea Air Force",
+      "type": "child",
+      "id": "https://ror.org/02w1nh446"
+    },
+    {
+      "label": "Republic of Korea Navy",
+      "type": "child",
+      "id": "https://ror.org/04cjkcy50"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "government"
+  ]
+}

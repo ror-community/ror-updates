@@ -1,0 +1,107 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [
+    "nhis.or.kr"
+  ],
+  "established": 2000,
+  "external_ids": [
+    {
+      "all": [
+        "501100003646"
+      ],
+      "preferred": null,
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.454124.2"
+      ],
+      "preferred": "grid.454124.2",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "Q16165246"
+      ],
+      "preferred": "Q16165246",
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/05efm5n07",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.nhis.or.kr/english/index.do"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EA%B3%B5%EB%8B%A8"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "42",
+        "country_subdivision_name": "Gangwon-do",
+        "lat": 37.35139,
+        "lng": 127.94528,
+        "name": "Wŏnju"
+      },
+      "geonames_id": 1833105
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "NHIS"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "National Health Insurance Service"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "국민건강보험공단"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "National Health Insurance Service Ilsan Hospital",
+      "type": "child",
+      "id": "https://ror.org/03c8k9q07"
+    },
+    {
+      "label": "Ministry of Health and Welfare",
+      "type": "parent",
+      "id": "https://ror.org/00vxgjw72"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "government"
+  ]
+}

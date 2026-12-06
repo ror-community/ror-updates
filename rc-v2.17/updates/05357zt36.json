@@ -1,0 +1,125 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1948,
+  "external_ids": [
+    {
+      "all": [
+        "501100003558"
+      ],
+      "preferred": null,
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.453552.0"
+      ],
+      "preferred": "grid.453552.0",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "Q482789"
+      ],
+      "preferred": null,
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/05357zt36",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.moj.go.kr/moj_eng/index.do"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://en.wikipedia.org/wiki/Ministry_of_Justice_(South_Korea)"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "41",
+        "country_subdivision_name": "Gyeonggi-do",
+        "lat": 37.42889,
+        "lng": 126.98917,
+        "name": "Gwacheon"
+      },
+      "geonames_id": 1841909
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "MOJ"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Ministry of Justice"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "법무부"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Institute of Justice",
+      "type": "child",
+      "id": "https://ror.org/05kch1b73"
+    },
+    {
+      "label": "Supreme Prosecutors Office of the Republic of Korea",
+      "type": "child",
+      "id": "https://ror.org/038e03x62"
+    },
+    {
+      "label": "Government of the Republic of Korea",
+      "type": "parent",
+      "id": "https://ror.org/019xm3p48"
+    },
+    {
+      "label": "IOM Migration Research and Training Centre",
+      "type": "child",
+      "id": "https://ror.org/035jpma43"
+    },
+    {
+      "label": "National Forensic Psychiatric Hospital",
+      "type": "child",
+      "id": "https://ror.org/02bzvp144"
+    },
+    {
+      "label": "Korea Legal Aid Corporation",
+      "type": "child",
+      "id": "https://ror.org/04zqw5058"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "government"
+  ]
+}

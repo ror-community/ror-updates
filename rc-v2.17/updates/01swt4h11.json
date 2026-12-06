@@ -1,0 +1,108 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1948,
+  "external_ids": [
+    {
+      "all": [
+        "501100003588"
+      ],
+      "preferred": null,
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.467787.d"
+      ],
+      "preferred": "grid.467787.d",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0001 2157 0633"
+      ],
+      "preferred": null,
+      "type": "isni"
+    }
+  ],
+  "id": "https://ror.org/01swt4h11",
+  "links": [
+    {
+      "type": "website",
+      "value": "http://eng.scourt.go.kr/eng/main/Main.work"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://en.wikipedia.org/wiki/Supreme_Court_of_Korea"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "11",
+        "country_subdivision_name": "Seoul",
+        "lat": 37.566,
+        "lng": 126.9784,
+        "name": "Seoul"
+      },
+      "geonames_id": 1835848
+    }
+  ],
+  "names": [
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Supreme Court of Korea"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "대한민국 대법원"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Government of the Republic of Korea",
+      "type": "parent",
+      "id": "https://ror.org/019xm3p48"
+    },
+    {
+      "label": "Judicial Policy Research Institute",
+      "type": "child",
+      "id": "https://ror.org/01j94an50"
+    },
+    {
+      "label": "Seoul High Court",
+      "type": "child",
+      "id": "https://ror.org/00s37h148"
+    },
+    {
+      "label": "Seoul Northern District Court",
+      "type": "child",
+      "id": "https://ror.org/044rc3f39"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "government"
+  ]
+}

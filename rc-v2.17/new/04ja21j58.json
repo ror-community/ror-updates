@@ -1,0 +1,105 @@
+{
+  "admin": {
+    "created": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    },
+    "last_modified": {
+      "date": "2026-12-06",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": null,
+  "external_ids": [],
+  "id": "https://ror.org/04ja21j58",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.spo.go.kr/site/highseoul/main.do"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "KR",
+        "country_name": "South Korea",
+        "country_subdivision_code": "11",
+        "country_subdivision_name": "Seoul",
+        "lat": 37.566,
+        "lng": 126.9784,
+        "name": "Seoul"
+      },
+      "geonames_id": 1835848
+    }
+  ],
+  "names": [
+    {
+      "lang": "en",
+      "types": [
+        "alias"
+      ],
+      "value": "Seoul High Prosecutors' Office"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "label",
+        "ror_display"
+      ],
+      "value": "Seoul Regional Prosecution Service"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "alias"
+      ],
+      "value": "서울고등검찰청"
+    },
+    {
+      "lang": "ko",
+      "types": [
+        "label"
+      ],
+      "value": "서울광역공소청"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Prosecution Service",
+      "type": "parent",
+      "id": "https://ror.org/038e03x62"
+    },
+    {
+      "label": "Seoul Central District Prosecutors' Office",
+      "type": "child",
+      "id": "https://ror.org/057weyq80"
+    },
+    {
+      "label": "Seoul Eastern District Prosecutors' Office",
+      "type": "child",
+      "id": "https://ror.org/03ycnd909"
+    },
+    {
+      "label": "Seoul Southern District Prosecutors' Office",
+      "type": "child",
+      "id": "https://ror.org/00y16c980"
+    },
+    {
+      "label": "Seoul Northern District Prosecutors' Office",
+      "type": "child",
+      "id": "https://ror.org/031a2ms65"
+    },
+    {
+      "label": "Seoul Western District Prosecutors' Office",
+      "type": "child",
+      "id": "https://ror.org/03phm5x32"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "government"
+  ]
+}
