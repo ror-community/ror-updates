@@ -1,0 +1,110 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1990,
+  "external_ids": [
+    {
+      "all": [
+        "501100014423"
+      ],
+      "preferred": "501100014423",
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.460453.0"
+      ],
+      "preferred": "grid.460453.0",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0001 2160 7678"
+      ],
+      "preferred": null,
+      "type": "isni"
+    }
+  ],
+  "id": "https://ror.org/05tkv2291",
+  "links": [
+    {
+      "type": "website",
+      "value": "http://isppan.waw.pl/"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "EU",
+        "continent_name": "Europe",
+        "country_code": "PL",
+        "country_name": "Poland",
+        "country_subdivision_code": "14",
+        "country_subdivision_name": "Mazovia",
+        "lat": 52.22977,
+        "lng": 21.01178,
+        "name": "Warsaw"
+      },
+      "geonames_id": 756135
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "ISP PAN"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Institute of Political Studies"
+    },
+    {
+      "lang": "pl",
+      "types": [
+        "label"
+      ],
+      "value": "Instytut Studiów Politycznych"
+    },
+    {
+      "lang": "pl",
+      "types": [
+        "alias"
+      ],
+      "value": "Instytut Studiów Politycznych PAN"
+    },
+    {
+      "lang": "pl",
+      "types": [
+        "alias"
+      ],
+      "value": "Instytut Studiów Politycznych Polskiej Akademii Nauk"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Polish Academy of Sciences",
+      "type": "parent",
+      "id": "https://ror.org/01dr6c206"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "education",
+    "funder"
+  ]
+}

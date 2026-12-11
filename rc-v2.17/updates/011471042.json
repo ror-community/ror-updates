@@ -1,0 +1,118 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [
+    "nie.gov.in"
+  ],
+  "established": 1999,
+  "external_ids": [
+    {
+      "all": [
+        "grid.419587.6"
+      ],
+      "preferred": "grid.419587.6",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0004 1767 6269"
+      ],
+      "preferred": null,
+      "type": "isni"
+    },
+    {
+      "all": [
+        "Q18128559"
+      ],
+      "preferred": null,
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/011471042",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://nie.gov.in/"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://en.wikipedia.org/wiki/National_Institute_of_Epidemiology"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "IN",
+        "country_name": "India",
+        "country_subdivision_code": "TN",
+        "country_subdivision_name": "Tamil Nadu",
+        "lat": 13.08784,
+        "lng": 80.27847,
+        "name": "Chennai"
+      },
+      "geonames_id": 1264527
+    }
+  ],
+  "names": [
+    {
+      "lang": "en",
+      "types": [
+        "label",
+        "ror_display"
+      ],
+      "value": "ICMR National Institute of Epidemiology"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "acronym"
+      ],
+      "value": "ICMR-NIE"
+    },
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "NIE"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "alias"
+      ],
+      "value": "National Institute of Epidemiology"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Indian Council of Medical Research",
+      "type": "parent",
+      "id": "https://ror.org/0492wrx28"
+    },
+    {
+      "label": "Sree Chitra Thirunal Institute for Medical Sciences and Technology",
+      "type": "related",
+      "id": "https://ror.org/05757k612"
+    },
+    {
+      "label": "University of Madras",
+      "type": "related",
+      "id": "https://ror.org/04jmt9361"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "facility"
+  ]
+}

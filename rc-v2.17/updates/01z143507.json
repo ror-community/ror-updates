@@ -1,0 +1,100 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1956,
+  "external_ids": [
+    {
+      "all": [
+        "grid.458464.f"
+      ],
+      "preferred": "grid.458464.f",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0004 0644 4868"
+      ],
+      "preferred": null,
+      "type": "isni"
+    },
+    {
+      "all": [
+        "Q19851724"
+      ],
+      "preferred": null,
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/01z143507",
+  "links": [
+    {
+      "type": "website",
+      "value": "http://english.ie.cas.cn/"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "CN",
+        "country_name": "China",
+        "country_subdivision_code": "BJ",
+        "country_subdivision_name": "Beijing",
+        "lat": 39.9075,
+        "lng": 116.39723,
+        "name": "Beijing"
+      },
+      "geonames_id": 1816670
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "IECAS"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Institute of Electronics"
+    },
+    {
+      "lang": "zh",
+      "types": [
+        "label"
+      ],
+      "value": "中国科学院电子学研究所"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "State Key Laboratory of Transducer Technology",
+      "type": "child",
+      "id": "https://ror.org/01qg56n75"
+    },
+    {
+      "label": "Chinese Academy of Sciences",
+      "type": "parent",
+      "id": "https://ror.org/034t30j35"
+    }
+  ],
+  "status": "inactive",
+  "types": [
+    "facility"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1721,
+  "external_ids": [
+    {
+      "all": [
+        "grid.239826.4"
+      ],
+      "preferred": "grid.239826.4",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0004 0391 895X"
+      ],
+      "preferred": null,
+      "type": "isni"
+    },
+    {
+      "all": [
+        "Q777039"
+      ],
+      "preferred": null,
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/04r33pf22",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.guysandstthomas.nhs.uk/patients-and-visitors/getting-here/travel-guys.aspx"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://en.wikipedia.org/wiki/Guy%27s_Hospital"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "EU",
+        "continent_name": "Europe",
+        "country_code": "GB",
+        "country_name": "United Kingdom",
+        "country_subdivision_code": "ENG",
+        "country_subdivision_name": "England",
+        "lat": 51.50853,
+        "lng": -0.12574,
+        "name": "London"
+      },
+      "geonames_id": 2643743
+    }
+  ],
+  "names": [
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Guy's Hospital"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Guy's and St Thomas' NHS Foundation Trust",
+      "type": "parent",
+      "id": "https://ror.org/00j161312"
+    },
+    {
+      "label": "King's College Hospital NHS Foundation Trust",
+      "type": "parent",
+      "id": "https://ror.org/01n0k5m85"
+    },
+    {
+      "label": "King's College London",
+      "type": "related",
+      "id": "https://ror.org/0220mzb33"
+    },
+    {
+      "label": "St Thomas' Hospital",
+      "type": "related",
+      "id": "https://ror.org/054gk2851"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "healthcare"
+  ]
+}

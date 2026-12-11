@@ -1,0 +1,93 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 1921,
+  "external_ids": [
+    {
+      "all": [
+        "100009748"
+      ],
+      "preferred": null,
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.417917.d"
+      ],
+      "preferred": "grid.417917.d",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "Q1703625"
+      ],
+      "preferred": null,
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/05pk8mf19",
+  "links": [
+    {
+      "type": "website",
+      "value": "http://www.dardni.gov.uk/"
+    },
+    {
+      "type": "wikipedia",
+      "value": "http://en.wikipedia.org/wiki/Department_of_Agriculture_and_Rural_Development"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "EU",
+        "continent_name": "Europe",
+        "country_code": "GB",
+        "country_name": "United Kingdom",
+        "country_subdivision_code": "NIR",
+        "country_subdivision_name": "Northern Ireland",
+        "lat": 54.59682,
+        "lng": -5.92541,
+        "name": "Belfast"
+      },
+      "geonames_id": 2655984
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "DARD"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Department of Agriculture and Rural Development"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Northern Ireland Environment Agency",
+      "type": "child",
+      "id": "https://ror.org/01d29cd45"
+    }
+  ],
+  "status": "inactive",
+  "types": [
+    "funder",
+    "government"
+  ]
+}

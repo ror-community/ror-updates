@@ -1,0 +1,90 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [
+    "klinik-donaustadt.gesundheitsverbund.at"
+  ],
+  "established": 1992,
+  "external_ids": [
+    {
+      "all": [
+        "grid.482677.8"
+      ],
+      "preferred": "grid.482677.8",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0000 9663 7831"
+      ],
+      "preferred": null,
+      "type": "isni"
+    }
+  ],
+  "id": "https://ror.org/02cm3s998",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://klinik-donaustadt.gesundheitsverbund.at/"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "EU",
+        "continent_name": "Europe",
+        "country_code": "AT",
+        "country_name": "Austria",
+        "country_subdivision_code": "9",
+        "country_subdivision_name": "State of Vienna",
+        "lat": 48.20849,
+        "lng": 16.37208,
+        "name": "Vienna"
+      },
+      "geonames_id": 2761369
+    }
+  ],
+  "names": [
+    {
+      "lang": "de",
+      "types": [
+        "alias"
+      ],
+      "value": "Donauspital"
+    },
+    {
+      "lang": "de",
+      "types": [
+        "label",
+        "ror_display"
+      ],
+      "value": "Klinik Donaustadt"
+    },
+    {
+      "lang": "de",
+      "types": [
+        "alias"
+      ],
+      "value": "Sozialmedizinisches Zentrum Ost - Donauspital"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Wiener Krankenanstaltenverbund",
+      "type": "parent",
+      "id": "https://ror.org/02egw6w85"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "healthcare"
+  ]
+}

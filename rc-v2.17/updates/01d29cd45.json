@@ -1,0 +1,89 @@
+{
+  "admin": {
+    "created": {
+      "date": "2023-08-30",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": null,
+  "external_ids": [
+    {
+      "all": [
+        "100012720"
+      ],
+      "preferred": "100012720",
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "0000 0001 2303 0876"
+      ],
+      "preferred": "0000 0001 2303 0876",
+      "type": "isni"
+    },
+    {
+      "all": [
+        "Q3102478"
+      ],
+      "preferred": "Q3102478",
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/01d29cd45",
+  "links": [
+    {
+      "type": "wikipedia",
+      "value": "https://en.wikipedia.org/wiki/Northern_Ireland_Environment_Agency"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "EU",
+        "continent_name": "Europe",
+        "country_code": "GB",
+        "country_name": "United Kingdom",
+        "country_subdivision_code": "NIR",
+        "country_subdivision_name": "Northern Ireland",
+        "lat": 54.59682,
+        "lng": -5.92541,
+        "name": "Belfast"
+      },
+      "geonames_id": 2655984
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "NIEA"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Northern Ireland Environment Agency"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Department of Agriculture and Rural Development",
+      "type": "parent",
+      "id": "https://ror.org/05pk8mf19"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "government"
+  ]
+}

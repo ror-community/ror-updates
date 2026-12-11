@@ -1,0 +1,97 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [
+    "vcrc.icmr.org.in"
+  ],
+  "established": 1975,
+  "external_ids": [
+    {
+      "all": [
+        "grid.417267.1"
+      ],
+      "preferred": "grid.417267.1",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0004 0505 5019"
+      ],
+      "preferred": null,
+      "type": "isni"
+    }
+  ],
+  "id": "https://ror.org/04ds2ap82",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://vcrc.icmr.org.in/"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "IN",
+        "country_name": "India",
+        "country_subdivision_code": "PY",
+        "country_subdivision_name": "Puducherry",
+        "lat": 11.93381,
+        "lng": 79.82979,
+        "name": "Puducherry"
+      },
+      "geonames_id": 1259425
+    }
+  ],
+  "names": [
+    {
+      "lang": "en",
+      "types": [
+        "label",
+        "ror_display"
+      ],
+      "value": "ICMR National Institute for Vector Control Research"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "acronym"
+      ],
+      "value": "ICMR-NIVCR"
+    },
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "VCRC "
+    },
+    {
+      "lang": "en",
+      "types": [
+        "alias"
+      ],
+      "value": "Vector Control Research Centre"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Indian Council of Medical Research",
+      "type": "parent",
+      "id": "https://ror.org/0492wrx28"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "facility"
+  ]
+}

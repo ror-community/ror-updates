@@ -1,0 +1,101 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 2012,
+  "external_ids": [
+    {
+      "all": [
+        "501100013251"
+      ],
+      "preferred": "501100013251",
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.458443.a"
+      ],
+      "preferred": "grid.458443.a",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "0000 0001 0433 6474"
+      ],
+      "preferred": null,
+      "type": "isni"
+    }
+  ],
+  "id": "https://ror.org/02cjszf03",
+  "links": [
+    {
+      "type": "website",
+      "value": "http://english.radi.cas.cn/"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "AS",
+        "continent_name": "Asia",
+        "country_code": "CN",
+        "country_name": "China",
+        "country_subdivision_code": "BJ",
+        "country_subdivision_name": "Beijing",
+        "lat": 39.9075,
+        "lng": 116.39723,
+        "name": "Beijing"
+      },
+      "geonames_id": 1816670
+    }
+  ],
+  "names": [
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Institute of Remote Sensing and Digital Earth"
+    },
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "RADI"
+    },
+    {
+      "lang": "zh",
+      "types": [
+        "label"
+      ],
+      "value": "中国科学院对地观测与数字地球科学中心"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Chinese Academy of Sciences",
+      "type": "parent",
+      "id": "https://ror.org/034t30j35"
+    },
+    {
+      "label": "State Key Laboratory of Remote Sensing Science",
+      "type": "related",
+      "id": "https://ror.org/05wzjqa24"
+    }
+  ],
+  "status": "inactive",
+  "types": [
+    "facility",
+    "funder"
+  ]
+}

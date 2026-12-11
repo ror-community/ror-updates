@@ -1,0 +1,116 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [
+    "mod.uk"
+  ],
+  "established": 1964,
+  "external_ids": [
+    {
+      "all": [
+        "100009941"
+      ],
+      "preferred": "100009941",
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.48862.30"
+      ],
+      "preferred": "grid.48862.30",
+      "type": "grid"
+    },
+    {
+      "all": [
+        "Q1143261",
+        "Q5471272"
+      ],
+      "preferred": "Q1143261",
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/01bvxzn29",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.gov.uk/government/organisations/ministry-of-defence"
+    },
+    {
+      "type": "wikipedia",
+      "value": "http://en.wikipedia.org/wiki/Ministry_of_Defence_(United_Kingdom)"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "EU",
+        "continent_name": "Europe",
+        "country_code": "GB",
+        "country_name": "United Kingdom",
+        "country_subdivision_code": "ENG",
+        "country_subdivision_name": "England",
+        "lat": 51.50853,
+        "lng": -0.12574,
+        "name": "London"
+      },
+      "geonames_id": 2643743
+    }
+  ],
+  "names": [
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Ministry of Defence"
+    },
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "MoD"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Defence Academy of the United Kingdom",
+      "type": "child",
+      "id": "https://ror.org/03myaza48"
+    },
+    {
+      "label": "Defence Equipment and Support",
+      "type": "child",
+      "id": "https://ror.org/00jztws02"
+    },
+    {
+      "label": "Defence Science and Technology Laboratory",
+      "type": "child",
+      "id": "https://ror.org/04jswqb94"
+    },
+    {
+      "label": "Defence and Security Accelerator",
+      "type": "child",
+      "id": "https://ror.org/05wnp0977"
+    },
+    {
+      "label": "Government of the United Kingdom",
+      "type": "parent",
+      "id": "https://ror.org/05wnh3t63"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "government"
+  ]
+}
