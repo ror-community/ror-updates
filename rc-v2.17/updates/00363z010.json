@@ -1,0 +1,99 @@
+{
+  "admin": {
+    "created": {
+      "date": "2018-11-14",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": 2010,
+  "external_ids": [
+    {
+      "all": [
+        "501100012689"
+      ],
+      "preferred": "501100012689",
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "grid.476266.7"
+      ],
+      "preferred": "grid.476266.7",
+      "type": "grid"
+    }
+  ],
+  "id": "https://ror.org/00363z010",
+  "links": [
+    {
+      "type": "website",
+      "value": "http://www.regionsjaelland.dk/kampagner/english/hospitals/zuh/sider/default.aspx"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "EU",
+        "continent_name": "Europe",
+        "country_code": "DK",
+        "country_name": "Denmark",
+        "country_subdivision_code": "85",
+        "country_subdivision_name": "Zealand",
+        "lat": 55.64152,
+        "lng": 12.08035,
+        "name": "Roskilde"
+      },
+      "geonames_id": 2614481
+    }
+  ],
+  "names": [
+    {
+      "lang": "da",
+      "types": [
+        "label"
+      ],
+      "value": "Sjællands Universitetshospital"
+    },
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "ZUH"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Zealand University Hospital"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Copenhagen University Hospital",
+      "type": "parent",
+      "id": "https://ror.org/05bpbnx46"
+    },
+    {
+      "label": "Region Zealand",
+      "type": "parent",
+      "id": "https://ror.org/01dtyv127"
+    },
+    {
+      "label": "Roskilde Sygehus",
+      "type": "predecessor",
+      "id": "https://ror.org/00t2n7611"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "healthcare"
+  ]
+}

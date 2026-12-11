@@ -80,7 +80,18 @@
       "value": "Chabot–Las Positas Community College District"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "label": "Chabot College",
+      "type": "child",
+      "id": "https://ror.org/00d18mr25"
+    },
+    {
+      "label": "Las Positas College",
+      "type": "child",
+      "id": "https://ror.org/005tsjq27"
+    }
+  ],
   "status": "active",
   "types": [
     "education"

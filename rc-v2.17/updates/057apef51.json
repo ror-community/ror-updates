@@ -1,0 +1,96 @@
+{
+  "admin": {
+    "created": {
+      "date": "2024-03-13",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": null,
+  "external_ids": [
+    {
+      "all": [
+        "100015427"
+      ],
+      "preferred": "100015427",
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "0000 0005 1088 8602"
+      ],
+      "preferred": "0000 0005 1088 8602",
+      "type": "isni"
+    }
+  ],
+  "id": "https://ror.org/057apef51",
+  "links": [
+    {
+      "type": "website",
+      "value": "http://cqmf-qcam.ca"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "NA",
+        "continent_name": "North America",
+        "country_code": "CA",
+        "country_name": "Canada",
+        "country_subdivision_code": "QC",
+        "country_subdivision_name": "Quebec",
+        "lat": 45.50884,
+        "lng": -73.58781,
+        "name": "Montreal"
+      },
+      "geonames_id": 6077243
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "CQMF"
+    },
+    {
+      "lang": "fr",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Centre québécois sur les matériaux fonctionnels"
+    },
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "QCAM"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "label"
+      ],
+      "value": "Quebec Centre for Advanced Materials"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Centre Énergie Matériaux Télécommunications",
+      "type": "related",
+      "id": "https://ror.org/01xkryh94"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "facility",
+    "funder"
+  ]
+}

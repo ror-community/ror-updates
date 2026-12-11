@@ -83,7 +83,18 @@
       "value": "Azienda sanitaria universitaria integrata del Trentino"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "label": "Ospedale Santa Chiara",
+      "type": "child",
+      "id": "https://ror.org/007x5wz81"
+    },
+    {
+      "label": "University of Trento",
+      "type": "related",
+      "id": "https://ror.org/05trd4x28"
+    }
+  ],
   "status": "active",
   "types": [
     "healthcare"

@@ -1,0 +1,110 @@
+{
+  "admin": {
+    "created": {
+      "date": "2024-02-13",
+      "schema_version": "1.0"
+    },
+    "last_modified": {
+      "date": "2026-12-11",
+      "schema_version": "2.1"
+    }
+  },
+  "domains": [],
+  "established": null,
+  "external_ids": [
+    {
+      "all": [
+        "100013037"
+      ],
+      "preferred": "100013037",
+      "type": "fundref"
+    },
+    {
+      "all": [
+        "0000 0004 9433 3016"
+      ],
+      "preferred": "0000 0004 9433 3016",
+      "type": "isni"
+    },
+    {
+      "all": [
+        "Q1703625"
+      ],
+      "preferred": "Q1703625",
+      "type": "wikidata"
+    }
+  ],
+  "id": "https://ror.org/01jksdf22",
+  "links": [
+    {
+      "type": "website",
+      "value": "https://www.daera-ni.gov.uk"
+    },
+    {
+      "type": "wikipedia",
+      "value": "https://en.wikipedia.org/wiki/Department_of_Agriculture%2C_Environment_and_Rural_Affairs"
+    }
+  ],
+  "locations": [
+    {
+      "geonames_details": {
+        "continent_code": "EU",
+        "continent_name": "Europe",
+        "country_code": "GB",
+        "country_name": "United Kingdom",
+        "country_subdivision_code": "NIR",
+        "country_subdivision_name": "Northern Ireland",
+        "lat": 54.59682,
+        "lng": -5.92541,
+        "name": "Belfast"
+      },
+      "geonames_id": 2655984
+    }
+  ],
+  "names": [
+    {
+      "lang": null,
+      "types": [
+        "acronym"
+      ],
+      "value": "DAERA"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "ror_display",
+        "label"
+      ],
+      "value": "Department of Agriculture, Environment and Rural Affairs of Northern Ireland"
+    },
+    {
+      "lang": "en",
+      "types": [
+        "alias"
+      ],
+      "value": "Northern Ireland Department of Agriculture, Environment and Rural Affairs"
+    }
+  ],
+  "relationships": [
+    {
+      "label": "Government of Northern Ireland",
+      "type": "parent",
+      "id": "https://ror.org/057dddr91"
+    },
+    {
+      "label": "Department of Agriculture and Rural Development",
+      "type": "predecessor",
+      "id": "https://ror.org/05pk8mf19"
+    },
+    {
+      "label": "Northern Ireland Environment Agency",
+      "type": "child",
+      "id": "https://ror.org/01d29cd45"
+    }
+  ],
+  "status": "active",
+  "types": [
+    "funder",
+    "government"
+  ]
+}

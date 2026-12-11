@@ -141,7 +141,23 @@
       "value": "Quebec Ministry of Sustainable Development, Environment, and Fight Against Climate Change"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "label": "Centre d'expertise en analyse environnementale du Québec",
+      "type": "child",
+      "id": "https://ror.org/01ysbt516"
+    },
+    {
+      "label": "Centre de la science de la biodiversité du Québec",
+      "type": "related",
+      "id": "https://ror.org/04zbfd360"
+    },
+    {
+      "label": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Faune et des Parcs",
+      "type": "predecessor",
+      "id": "https://ror.org/00ra8zc69"
+    }
+  ],
   "status": "active",
   "types": [
     "funder",

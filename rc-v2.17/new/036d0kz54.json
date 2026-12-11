@@ -85,7 +85,18 @@
       "value": "Federal Bureau of Prisons"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "label": "United States Department of Justice",
+      "type": "parent",
+      "id": "https://ror.org/02916qm60"
+    },
+    {
+      "label": "Federal Correctional Institution Schuylkill",
+      "type": "child",
+      "id": "https://ror.org/039qtv212"
+    }
+  ],
   "status": "active",
   "types": [
     "government"

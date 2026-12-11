@@ -54,7 +54,23 @@
       "value": "Institut français d’économie"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "label": "Institut d'Etudes Politiques de Paris",
+      "type": "parent",
+      "id": "https://ror.org/05fe7ax82"
+    },
+    {
+      "label": "Fondation Nationale des Sciences Politiques",
+      "type": "parent",
+      "id": "https://ror.org/0132f3h08"
+    },
+    {
+      "label": "Centre d'Etudes Prospectives et d'Informations Internationales",
+      "type": "predecessor",
+      "id": "https://ror.org/03vj88s15"
+    }
+  ],
   "status": "active",
   "types": [
     "facility"

@@ -90,7 +90,18 @@
       "value": "German Red Cross Hospital Chemnitz-Rabenstein"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "label": "German Red Cross",
+      "type": "parent",
+      "id": "https://ror.org/02y3dtg29"
+    },
+    {
+      "label": "Technische Universität Dresden",
+      "type": "related",
+      "id": "https://ror.org/042aqky30"
+    }
+  ],
   "status": "active",
   "types": [
     "healthcare"

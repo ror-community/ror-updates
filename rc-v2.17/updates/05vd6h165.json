@@ -97,11 +97,6 @@
   ],
   "relationships": [
     {
-      "label": "Inserm",
-      "type": "parent",
-      "id": "https://ror.org/02vjkv261"
-    },
-    {
       "label": "Institut de Chimie",
       "type": "parent",
       "id": "https://ror.org/02cte4b68"
@@ -120,6 +115,11 @@
       "label": "Chimie Physique et Chimie du Vivant",
       "type": "successor",
       "id": "https://ror.org/05ebxsr90"
+    },
+    {
+      "label": "Inserm",
+      "type": "related",
+      "id": "https://ror.org/02vjkv261"
     }
   ],
   "status": "inactive",

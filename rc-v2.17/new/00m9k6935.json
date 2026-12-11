@@ -82,7 +82,23 @@
       "value": "تجمع مكة المكرمة الصحي"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "label": "Ministry of Health",
+      "type": "parent",
+      "id": "https://ror.org/030atj633"
+    },
+    {
+      "label": "King Abdullah Medical City",
+      "type": "child",
+      "id": "https://ror.org/054atdn20"
+    },
+    {
+      "label": "King Abdulaziz Hospital",
+      "type": "child",
+      "id": "https://ror.org/04cjdzt83"
+    }
+  ],
   "status": "active",
   "types": [
     "healthcare"

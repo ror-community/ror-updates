@@ -59,7 +59,28 @@
       "value": "Unité mixte de recherche INRS-UQTR sur les matériaux et les technologies pour la transition énergétique"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "label": "Institut National de la Recherche Scientifique",
+      "type": "parent",
+      "id": "https://ror.org/04td37d32"
+    },
+    {
+      "label": "Université du Québec à Trois-Rivières",
+      "type": "parent",
+      "id": "https://ror.org/02xrw9r68"
+    },
+    {
+      "label": "Centre Énergie Matériaux Télécommunications",
+      "type": "related",
+      "id": "https://ror.org/01xkryh94"
+    },
+    {
+      "label": "Centre Eau Terre Environnement",
+      "type": "related",
+      "id": "https://ror.org/03j02gp97"
+    }
+  ],
   "status": "active",
   "types": [
     "education"
