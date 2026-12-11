@@ -5,7 +5,7 @@
       "schema_version": "1.0"
     },
     "last_modified": {
-      "date": "2026-12-06",
+      "date": "2026-12-12",
       "schema_version": "2.1"
     }
   },
@@ -101,7 +101,13 @@
       "value": "제주대학교병원"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "label": "Jeju National University",
+      "type": "parent",
+      "id": "https://ror.org/05hnb4n85"
+    }
+  ],
   "status": "active",
   "types": [
     "funder",
