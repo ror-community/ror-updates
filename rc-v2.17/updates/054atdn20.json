@@ -1,88 +1,88 @@
 {
-  "admin": {
-    "created": {
-      "date": "2018-11-14",
-      "schema_version": "1.0"
+    "admin": {
+        "created": {
+            "date": "2018-11-14",
+            "schema_version": "1.0"
+        },
+        "last_modified": {
+            "date": "2026-12-12",
+            "schema_version": "2.1"
+        }
     },
-    "last_modified": {
-      "date": "2026-12-11",
-      "schema_version": "2.1"
-    }
-  },
-  "domains": [],
-  "established": 2010,
-  "external_ids": [
-    {
-      "all": [
-        "grid.498593.a"
-      ],
-      "preferred": "grid.498593.a",
-      "type": "grid"
-    },
-    {
-      "all": [
-        "0000 0004 0427 1086"
-      ],
-      "preferred": null,
-      "type": "isni"
-    }
-  ],
-  "id": "https://ror.org/054atdn20",
-  "links": [
-    {
-      "type": "website",
-      "value": "http://www.kamc.med.sa/kamc/index.php/en/"
-    }
-  ],
-  "locations": [
-    {
-      "geonames_details": {
-        "continent_code": "AS",
-        "continent_name": "Asia",
-        "country_code": "SA",
-        "country_name": "Saudi Arabia",
-        "country_subdivision_code": "02",
-        "country_subdivision_name": "Mecca Region",
-        "lat": 21.42664,
-        "lng": 39.82563,
-        "name": "Makkah"
-      },
-      "geonames_id": 104515
-    }
-  ],
-  "names": [
-    {
-      "lang": null,
-      "types": [
-        "acronym"
-      ],
-      "value": "KAMC"
-    },
-    {
-      "lang": "en",
-      "types": [
-        "ror_display",
-        "label"
-      ],
-      "value": "King Abdullah Medical City"
-    },
-    {
-      "lang": "ar",
-      "types": [
-        "label"
-      ],
-      "value": "مدينة الملك عبدالله الطبية"
-    }
-  ],
-  "relationships": [
-    {
-      "label": "Makkah Health Cluster",
-      "type": "parent",
-      "id": "https://ror.org/00m9k6935"
-    }
-  ],
-  "status": "active",
-  "types": [
-    "healthcare"
-  ]
+    "domains": [],
+    "established": 2010,
+    "external_ids": [
+        {
+            "all": [
+                "grid.498593.a"
+            ],
+            "preferred": "grid.498593.a",
+            "type": "grid"
+        },
+        {
+            "all": [
+                "0000 0004 0427 1086"
+            ],
+            "preferred": null,
+            "type": "isni"
+        }
+    ],
+    "id": "https://ror.org/054atdn20",
+    "links": [
+        {
+            "type": "website",
+            "value": "http://www.kamc.med.sa/kamc/index.php/en/"
+        }
+    ],
+    "locations": [
+        {
+            "geonames_details": {
+                "continent_code": "AS",
+                "continent_name": "Asia",
+                "country_code": "SA",
+                "country_name": "Saudi Arabia",
+                "country_subdivision_code": "02",
+                "country_subdivision_name": "Mecca Region",
+                "lat": 21.42664,
+                "lng": 39.82563,
+                "name": "Mecca"
+            },
+            "geonames_id": 104515
+        }
+    ],
+    "names": [
+        {
+            "lang": null,
+            "types": [
+                "acronym"
+            ],
+            "value": "KAMC"
+        },
+        {
+            "lang": "en",
+            "types": [
+                "ror_display",
+                "label"
+            ],
+            "value": "King Abdullah Medical City"
+        },
+        {
+            "lang": "ar",
+            "types": [
+                "label"
+            ],
+            "value": "مدينة الملك عبدالله الطبية"
+        }
+    ],
+    "relationships": [
+        {
+            "label": "Makkah Health Cluster",
+            "type": "parent",
+            "id": "https://ror.org/00m9k6935"
+        }
+    ],
+    "status": "active",
+    "types": [
+        "healthcare"
+    ]
 }
