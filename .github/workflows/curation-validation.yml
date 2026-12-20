@@ -16,6 +16,21 @@ on:
           - csv
           - json
           - both
+      use_decisions:
+        description: 'Use OpenAI Decisions API to filter duplicate and address false positives'
+        required: false
+        type: boolean
+        default: true
+      decision_threshold:
+        description: 'Optional probability threshold (0.0-1.0) for Decisions API filtering'
+        required: false
+        type: string
+        default: ''
+      curation_ops_ref:
+        description: 'Branch, tag, or SHA of ror-community/curation_ops to use'
+        required: false
+        type: string
+        default: 'main'
 
 jobs:
   validate-csvs:
@@ -33,6 +48,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ror-community/curation_ops
+          ref: ${{ inputs.curation_ops_ref || 'main' }}
           path: curation_ops
 
       - name: Set up Python
@@ -76,6 +92,9 @@ jobs:
         id: validate
         env:
           TARGET_BRANCH: ${{ inputs.target_branch }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          USE_DECISIONS: ${{ inputs.use_decisions }}
+          DECISION_THRESHOLD: ${{ inputs.decision_threshold }}
         run: |
           INPUT_DIR="${TARGET_BRANCH}/input_files"
           OUTPUT_DIR="${TARGET_BRANCH}/validation/csvs"
@@ -97,6 +116,14 @@ jobs:
           echo "found=true" >> $GITHUB_OUTPUT
           mkdir -p "$OUTPUT_DIR"
 
+          DECISIONS_ARGS=()
+          if [ "${USE_DECISIONS}" = "false" ]; then
+            DECISIONS_ARGS+=(--no-decisions)
+          fi
+          if [ -n "${DECISION_THRESHOLD}" ]; then
+            DECISIONS_ARGS+=(--decision-threshold "${DECISION_THRESHOLD}")
+          fi
+
           # Validate each CSV (word splitting intentional here)
           for csv in $CSVS_FOUND; do
             BASENAME=$(basename "$csv" .csv)
@@ -110,6 +137,7 @@ jobs:
                 -o "${OUTPUT_DIR}/${BASENAME}" \
                 -d "$ROR_DATA_DUMP" \
                 -u "${{ secrets.GEONAMES_USER }}" \
+                --no-decisions \
                 --test input_file_structure \
                 --test validate_fields \
                 --test duplicate-domains
@@ -118,7 +146,8 @@ jobs:
                 -c "$csv" \
                 -o "${OUTPUT_DIR}/${BASENAME}" \
                 -d "$ROR_DATA_DUMP" \
-                -u "${{ secrets.GEONAMES_USER }}"
+                -u "${{ secrets.GEONAMES_USER }}" \
+                ${DECISIONS_ARGS[@]+"${DECISIONS_ARGS[@]}"}
             fi
 
             echo "::endgroup::"
@@ -161,6 +190,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ror-community/curation_ops
+          ref: ${{ inputs.curation_ops_ref || 'main' }}
           path: curation_ops
 
       - name: Set up Python
@@ -203,9 +233,20 @@ jobs:
         id: validate_new
         env:
           TARGET_BRANCH: ${{ inputs.target_branch }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          USE_DECISIONS: ${{ inputs.use_decisions }}
+          DECISION_THRESHOLD: ${{ inputs.decision_threshold }}
         run: |
           NEW_JSON_DIR="${TARGET_BRANCH}/new"
           OUTPUT_DIR="${TARGET_BRANCH}/validation/json/new_records"
+
+          DECISIONS_ARGS=()
+          if [ "${USE_DECISIONS}" = "false" ]; then
+            DECISIONS_ARGS+=(--no-decisions)
+          fi
+          if [ -n "${DECISION_THRESHOLD}" ]; then
+            DECISIONS_ARGS+=(--decision-threshold "${DECISION_THRESHOLD}")
+          fi
 
           if [ -d "$NEW_JSON_DIR" ] && ls "$NEW_JSON_DIR"/*.json 1>/dev/null 2>&1; then
             echo "found_new=true" >> $GITHUB_OUTPUT
@@ -217,7 +258,8 @@ jobs:
               -j "$NEW_JSON_DIR" \
               -o "$OUTPUT_DIR" \
               -d "$ROR_DATA_DUMP" \
-              -u "${{ secrets.GEONAMES_USER }}"
+              -u "${{ secrets.GEONAMES_USER }}" \
+              ${DECISIONS_ARGS[@]+"${DECISIONS_ARGS[@]}"}
 
             echo "::endgroup::"
           else
@@ -229,9 +271,20 @@ jobs:
         id: validate_updates
         env:
           TARGET_BRANCH: ${{ inputs.target_branch }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          USE_DECISIONS: ${{ inputs.use_decisions }}
+          DECISION_THRESHOLD: ${{ inputs.decision_threshold }}
         run: |
           UPDATE_JSON_DIR="${TARGET_BRANCH}/updates"
           OUTPUT_DIR="${TARGET_BRANCH}/validation/json/update_records"
+
+          DECISIONS_ARGS=()
+          if [ "${USE_DECISIONS}" = "false" ]; then
+            DECISIONS_ARGS+=(--no-decisions)
+          fi
+          if [ -n "${DECISION_THRESHOLD}" ]; then
+            DECISIONS_ARGS+=(--decision-threshold "${DECISION_THRESHOLD}")
+          fi
 
           if [ -d "$UPDATE_JSON_DIR" ] && ls "$UPDATE_JSON_DIR"/*.json 1>/dev/null 2>&1; then
             echo "found_updates=true" >> $GITHUB_OUTPUT
@@ -243,7 +296,8 @@ jobs:
               -j "$UPDATE_JSON_DIR" \
               -o "$OUTPUT_DIR" \
               -d "$ROR_DATA_DUMP" \
-              -u "${{ secrets.GEONAMES_USER }}"
+              -u "${{ secrets.GEONAMES_USER }}" \
+              ${DECISIONS_ARGS[@]+"${DECISIONS_ARGS[@]}"}
 
             echo "::endgroup::"
           else
