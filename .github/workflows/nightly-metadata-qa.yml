@@ -46,9 +46,7 @@ on:
         type: string
         default: 'main'
 
-permissions:
-  issues: write
-  contents: read
+permissions: {}
 
 concurrency:
   group: nightly-metadata-qa
@@ -57,6 +55,9 @@ concurrency:
 jobs:
   nightly-qa:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
 
     steps:
       - name: Checkout curation_ops
@@ -65,6 +66,7 @@ jobs:
           repository: ror-community/curation_ops
           ref: ${{ inputs.curation_ops_ref || 'main' }}
           path: curation_ops
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -99,6 +101,7 @@ jobs:
       - name: Generate metadata CSVs from Ready for sign-off / metadata QA
         id: generate
         env:
+          # BOT_TOKEN is used only here because github.token lacks org ProjectV2 read scope.
           GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
           ISSUE_TYPE: ${{ inputs.issue_type }}
           COLUMN_NAME: ${{ inputs.column_name }}
@@ -207,7 +210,8 @@ jobs:
       - name: Reconcile repair needed labels and comments
         if: steps.generate.outputs.has_any == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
+          # Use github.token so labels and in-place marker comments are authored by github-actions[bot].
+          GITHUB_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           INPUT_DIR="${RUNNER_TEMP}/qa/input_files"
