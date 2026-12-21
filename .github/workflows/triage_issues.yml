@@ -1,128 +1,171 @@
+# Unified ROR issue curation, normalization, update encoding, and triage workflow.
+# Untrusted research and planning run in a hardened container with no credentials; Stage 2
+# independently re-verifies, attests, and applies the changes.
+#
+# This file is maintained and tested in ror-community/curation_agent (deploy/triage_issues.yml).
+# Change it there, then copy it unchanged to .github/workflows/triage_issues.yml in the repository
+# whose issues are triaged. That repository needs the secrets and variables listed in the agent's
+# README.
+#
+# The three stages are steps of one job, so the files they pass along stay on the runner. The
+# workflow uploads no artifacts, which in a public repository anyone could download.
+
 name: Triage Issues
 
 on:
-  schedule:
-    - cron: '47 2 * * *'  # Temporary: testing at 02:47 UTC
-
   workflow_dispatch:
     inputs:
       issue_number:
-        description: 'Issue number to triage'
+        description: 'Single issue number to triage'
+        required: false
+        type: string
+      issues:
+        description: 'Comma- or space-separated list of issue numbers (e.g. "7,15,18")'
         required: false
         type: string
       start_issue:
-        description: 'Start issue number for range (inclusive)'
+        description: 'Start issue number for inclusive range'
         required: false
         type: string
       end_issue:
-        description: 'End issue number for range (inclusive)'
+        description: 'End issue number for inclusive range'
         required: false
         type: string
-      skip_commented:
-        description: 'Skip issues that already have bot comments'
+      max_issues:
+        description: 'Max issues when no issue is named (defaults to vars.MAX_ISSUES or 100)'
+        required: false
+        type: string
+      openai_model:
+        description: 'OpenAI model override (auto uses vars.OPENAI_MODEL or gpt-6.1-terra)'
+        required: false
+        type: choice
+        default: 'auto'
+        options:
+          - 'auto'
+          - 'gpt-6.1-terra'
+          - 'gpt-6.2-sol'
+          - 'gpt-6.1-sol'
+          - 'gpt-6-sol'
+          - 'gpt-6-luna'
+          - 'gpt-5.6-terra'
+          - 'gpt-5.4-mini'
+      reasoning_effort:
+        description: 'Reasoning effort override (none, low, medium, or high)'
+        required: false
+        type: string
+      service_tier:
+        description: 'Service tier override (auto, default, or flex)'
+        required: false
+        type: string
+      dry_run:
+        description: 'Run research, validation, diff, and priority preview without mutating GitHub'
         required: false
         type: boolean
-        default: true
+        default: false
+      force_rerun:
+        description: 'Re-triage open issues that already carry auto-triaged (updates bot comments in place)'
+        required: false
+        type: boolean
+        default: false
+      curation_agent_ref:
+        description: 'Branch, tag, or SHA of ror-community/curation_agent to run (defaults to vars.CURATION_AGENT_REF or main)'
+        required: false
+        type: string
 
-permissions:
-  issues: write
-  contents: read
+  # Nightly sweep: open issues labeled "triage needed" that do not carry "auto-triaged" yet,
+  # oldest first, up to MAX_ISSUES. Issues left over or failed are picked up by the next run.
+  schedule:
+    - cron: '47 2 * * *'
+
+permissions: {}
+
+concurrency:
+  group: triage-${{ github.repository }}
+  cancel-in-progress: false
 
 jobs:
   triage:
     runs-on: ubuntu-latest
-    env:
-      OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+    permissions:
+      contents: read
+      issues: write
+    timeout-minutes: 100
+
     steps:
-      - name: Validate OpenAI model
-        run: |
-          if [[ -z "${OPENAI_MODEL//[[:space:]]/}" ]]; then
-            echo "::error::Set the OPENAI_MODEL repository variable in Settings > Secrets and variables > Actions > Variables."
-            exit 1
-          fi
-
-      - name: Checkout specific script version
-        uses: actions/checkout@v4
+      # The agent repository is private, so the checkout needs a token that can read it. This is
+      # the only use of BOT_TOKEN: the stages read and write issues with the workflow's own token.
+      - name: Checkout curation agent
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: ror-community/curation_ops
+          repository: ror-community/curation_agent
+          ref: ${{ inputs.curation_agent_ref || vars.CURATION_AGENT_REF || 'main' }}
+          token: ${{ secrets.BOT_TOKEN }}
+          persist-credentials: false
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
         with:
-          python-version: '3.10'
+          enable-cache: false
 
-      - name: Install dependencies from requirements.txt
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r triage_issues/requirements.txt
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev --no-editable --python 3.13
 
-      - name: Get issues to process (scheduled runs)
-        if: github.event_name == 'schedule'
-        id: get-issues
+      - name: Fetch and preflight target issues
+        id: fetch
         env:
-          GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
-        run: |
-          pip install aiohttp
-          ISSUES=$(python get_issues_for_processing/get_issues_for_processing.py \
-            --repo "${{ github.repository }}" \
-            --required-label "triage needed" \
-            --exclude-label "auto-triaged")
-          echo "issues=$ISSUES" >> $GITHUB_OUTPUT
-          echo "Found issues: $ISSUES"
+          PYTHONUNBUFFERED: '1'
+          GITHUB_TOKEN: ${{ github.token }}
+          TARGET_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_ISSUE_NUMBER: ${{ inputs.issue_number }}
+          INPUT_ISSUES: ${{ inputs.issues }}
+          INPUT_START_ISSUE: ${{ inputs.start_issue }}
+          INPUT_END_ISSUE: ${{ inputs.end_issue }}
+          INPUT_FORCE_RERUN: ${{ inputs.force_rerun }}
+          MIN_ISSUE_NUMBER: ${{ vars.MIN_ISSUE_NUMBER || '1' }}
+          MAX_ISSUES: ${{ inputs.max_issues || vars.MAX_ISSUES || '100' }}
+          TRIAGE_CONCURRENCY: ${{ vars.TRIAGE_CONCURRENCY || '' }}
+        run: exec .venv/bin/python -I -B -m curation_agent.ci_step_runner --mode=fetch
 
-      - name: Validate inputs
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          if [[ -n "${{ github.event.inputs.issue_number }}" && ( -n "${{ github.event.inputs.start_issue }}" || -n "${{ github.event.inputs.end_issue }}" ) ]]; then
-            echo "Error: Cannot specify both single issue and issue range"
-            exit 1
-          fi
-          if [[ -z "${{ github.event.inputs.issue_number }}" && ( -z "${{ github.event.inputs.start_issue }}" || -z "${{ github.event.inputs.end_issue }}" ) ]]; then
-            echo "Error: Must specify either single issue number or both start and end issue numbers"
-            exit 1
-          fi
-
-      - name: Process issues
+      # No GitHub token here: the model works inside a container that holds no credentials and
+      # reaches OpenAI, OpenAlex and GeoNames only through a broker on the host.
+      - name: Run Stage 1 research and planning in hardened container
+        id: plan
+        if: steps.fetch.outputs.has_work == 'true'
         env:
-          GH_TOKEN: ${{ secrets.BOT_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-          SKIP_COMMENTED: ${{ github.event.inputs.skip_commented || 'true' }}
-        run: |
-          # Determine which issues to process
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            ISSUES="${{ steps.get-issues.outputs.issues }}"
-            if [ -z "$ISSUES" ]; then
-              echo "No issues to process from scheduled query"
-              exit 0
-            fi
-          elif [ -n "${{ github.event.inputs.issue_number }}" ]; then
-            ISSUES="${{ github.event.inputs.issue_number }}"
-          else
-            ISSUES=$(seq ${{ github.event.inputs.start_issue }} ${{ github.event.inputs.end_issue }})
-          fi
+          GEONAMES_USER: ${{ secrets.GEONAMES_USER || 'roradmin' }}
+          TARGET_REPO: ${{ github.repository }}
+          OPENAI_MODEL: ${{ (inputs.openai_model != '' && inputs.openai_model != 'auto' && inputs.openai_model) || vars.OPENAI_MODEL || 'gpt-6.1-terra' }}
+          OPENAI_REASONING_EFFORT: ${{ inputs.reasoning_effort || vars.OPENAI_REASONING_EFFORT || 'medium' }}
+          OPENAI_MAX_WEB_SEARCH_CALLS: ${{ vars.OPENAI_MAX_WEB_SEARCH_CALLS || '1' }}
+          OPENAI_SPEND_LIMIT_CENTS: ${{ vars.OPENAI_SPEND_LIMIT_CENTS || '25' }}
+          OPENAI_BATCH_SPEND_LIMIT_CENTS: ${{ vars.OPENAI_BATCH_SPEND_LIMIT_CENTS || '500' }}
+          OPENAI_PROMPT_CACHE_TTL: ${{ vars.OPENAI_PROMPT_CACHE_TTL || '30m' }}
+          OPENAI_SERVICE_TIER: ${{ inputs.service_tier || vars.OPENAI_SERVICE_TIER || '' }}
+          TRIAGE_CONCURRENCY: ${{ vars.TRIAGE_CONCURRENCY || '' }}
+        run: exec .venv/bin/python -I -B -m curation_agent.ci_step_runner --mode=plan
 
-          echo "Processing issues: $ISSUES"
-
-          for ISSUE in $ISSUES; do
-            echo ""
-            echo "========================================"
-            echo "Processing issue #$ISSUE"
-            echo "========================================"
-
-            # Run triage script for single issue
-            ISSUE_NUMBER=$ISSUE python triage_issues/triage_issues_action.py
-
-            # Add label on success
-            if [ $? -eq 0 ]; then
-              gh issue edit $ISSUE --add-label "auto-triaged" --repo ${{ github.repository }}
-              echo "Added auto-triaged label to issue #$ISSUE"
-            else
-              echo "::warning::Failed to process issue #$ISSUE"
-            fi
-          done
-
-          echo ""
-          echo "Processing complete"
+      # No OpenAI key here: this step checks every proposal again and is the only one that writes.
+      - name: Re-verify and apply triage plans
+        id: apply
+        if: steps.fetch.outputs.has_work == 'true'
+        env:
+          PYTHONUNBUFFERED: '1'
+          GITHUB_TOKEN: ${{ github.token }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          GEONAMES_USER: ${{ secrets.GEONAMES_USER || 'roradmin' }}
+          TARGET_REPO: ${{ github.repository }}
+          OPENAI_MODEL: ${{ (inputs.openai_model != '' && inputs.openai_model != 'auto' && inputs.openai_model) || vars.OPENAI_MODEL || 'gpt-6.1-terra' }}
+          OPENAI_REASONING_EFFORT: ${{ inputs.reasoning_effort || vars.OPENAI_REASONING_EFFORT || 'medium' }}
+          OPENAI_MAX_WEB_SEARCH_CALLS: ${{ vars.OPENAI_MAX_WEB_SEARCH_CALLS || '1' }}
+          OPENAI_SPEND_LIMIT_CENTS: ${{ vars.OPENAI_SPEND_LIMIT_CENTS || '25' }}
+          OPENAI_BATCH_SPEND_LIMIT_CENTS: ${{ vars.OPENAI_BATCH_SPEND_LIMIT_CENTS || '500' }}
+          OPENAI_PROMPT_CACHE_TTL: ${{ vars.OPENAI_PROMPT_CACHE_TTL || '30m' }}
+          OPENAI_SERVICE_TIER: ${{ inputs.service_tier || vars.OPENAI_SERVICE_TIER || '' }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_FORCE_RERUN: ${{ inputs.force_rerun }}
+          TRIAGE_CONCURRENCY: ${{ vars.TRIAGE_CONCURRENCY || '' }}
+        run: exec .venv/bin/python -I -B -m curation_agent.ci_step_runner --mode=apply
