@@ -35,7 +35,11 @@ Requests submitted via the [feedback form](https://curation-request.ror.org) or 
 
 ## Issue automation
 
-The Triage Issues and Format Issues workflows use OpenAI for model requests. Set the `OPENAI_MODEL` repository variable under **Settings → Secrets and variables → Actions → Variables** to an OpenAI model ID, such as `gpt-6.2-sol`. Both scheduled and manual runs read this variable, so changing models requires only updating its value. Configure `OPENAI_API_KEY` as an Actions secret.
+The Triage Issues workflow runs every night and on manual dispatch. It takes the open issues labeled `triage needed` that do not have `auto-triaged` yet, oldest first. For each one it researches the request, normalizes the title and body, encodes update requests as an `Update:` line, posts a formatting diff and its evidence as two comments, and adds request type and priority labels, then `auto-triaged`. Issues that already have `auto-triaged` are skipped, and an issue that fails is picked up again by the next run. This workflow replaces the earlier separate Format Issues and Triage Issues workflows.
+
+The workflow runs the curation agent from the private `ror-community/curation_agent` repository, which documents it and holds the tested source of the workflow file. It uses the Actions secrets this repository already has: `OPENAI_API_KEY` for the model, `BOT_TOKEN` only to check out that private repository, and optionally `OPENALEX_API_KEY` and `GEONAMES_USER`. Issues are read and written with the workflow's own token, so its comments and labels come from `github-actions[bot]`. A run uploads no artifacts.
+
+Model requests use OpenAI. Set the `OPENAI_MODEL` repository variable under **Settings → Secrets and variables → Actions → Variables** to choose the model; without it the workflow uses `gpt-6.1-terra`. Both scheduled and manual runs read this variable. Other optional variables include `MAX_ISSUES` (issues taken per run, default 100), `OPENAI_BATCH_SPEND_LIMIT_CENTS` (spend limit per run, default 500), `TRIAGE_CONCURRENCY` (issues processed at once, 1 to 8, default 6) and `CURATION_AGENT_REF` (branch, tag or commit of the agent to run, default `main`).
 
 # Publishing updates to the registry
 The ROR API and data dumps are updated on a rolling basis. Curation requests are reviewed continuously and approved requests are held for deployment in the next release. Completed releases will have detailed [release notes](https://github.com/ror-community/ror-updates/releases) about which records were added and changed.  
