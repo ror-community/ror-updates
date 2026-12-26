@@ -1,0 +1,148 @@
+# Privilege-separated ROR bulk spreadsheet and CSV ingest workflow.
+# Untrusted parsing runs in an isolated stdlib-only child process; Stage 1 converts rows via the
+# OpenAI Responses API inside a hardened container with no credentials; Stage 2 independently
+# re-verifies, attests, and creates raw request issues labeled "triage needed".
+#
+# This file is maintained and tested in ror-community/curation_ingest (deploy/ingest_records.yml).
+# Change it there, then copy it unchanged to .github/workflows/ingest_records.yml in the repository
+# where issues are created. That repository needs the secrets and variables listed in the agent's
+# README.
+#
+# The three stages are steps of one job, so the files they pass along stay on the runner. The
+# workflow uploads no artifacts, which in a public repository anyone could download.
+
+name: Ingest Bulk Record Requests
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: 'Branch containing spreadsheet/CSV to ingest (looks in <target_branch>/ingest/ or ingest/)'
+        required: true
+        type: string
+      input_path:
+        description: 'Optional file or directory path on target_branch (auto-discovers when omitted)'
+        required: false
+        type: string
+      parent_issue:
+        description: 'Optional existing open Project issue number to link created issues under'
+        required: false
+        type: string
+      create_project_issue:
+        description: 'Auto-create a parent Project issue when parent_issue is omitted'
+        required: false
+        type: boolean
+        default: true
+      project_title:
+        description: 'Optional title for the auto-created parent Project issue'
+        required: false
+        type: string
+      max_create_issues:
+        description: 'Maximum child issues allowed in one batch (default 200, hard cap 500)'
+        required: false
+        type: string
+        default: '200'
+      openai_model:
+        description: 'OpenAI model override (auto uses vars.OPENAI_MODEL or gpt-6.1-terra)'
+        required: false
+        type: choice
+        default: 'auto'
+        options:
+          - 'auto'
+          - 'gpt-6.1-terra'
+          - 'gpt-6.2-sol'
+          - 'gpt-6.1-sol'
+          - 'gpt-6-sol'
+          - 'gpt-6-luna'
+          - 'gpt-5.6-terra'
+          - 'gpt-5.4-mini'
+      reasoning_effort:
+        description: 'Reasoning effort override (none, low, medium, or high)'
+        required: false
+        type: string
+      service_tier:
+        description: 'Service tier override (auto, default, or flex)'
+        required: false
+        type: string
+      dry_run:
+        description: 'Validate, compile, and attest without creating GitHub issues or comments'
+        required: false
+        type: boolean
+        default: false
+      curation_ingest_ref:
+        description: 'Branch, tag, or SHA of ror-community/curation_ingest to run (defaults to vars.CURATION_INGEST_REF or main)'
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: ingest-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    timeout-minutes: 60
+
+    steps:
+      # The agent repository is private, so the checkout needs a token that can read it. This is
+      # the only use of BOT_TOKEN: the stages read and write issues with the workflow's own token.
+      - name: Checkout curation ingest agent
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ror-community/curation_ingest
+          ref: ${{ inputs.curation_ingest_ref || vars.CURATION_INGEST_REF || 'main' }}
+          token: ${{ secrets.BOT_TOKEN }}
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev --no-editable --python 3.13
+
+      - name: Fetch and parse input spreadsheet
+        id: fetch
+        env:
+          PYTHONUNBUFFERED: '1'
+          GITHUB_TOKEN: ${{ github.token }}
+          TARGET_REPO: ${{ github.repository }}
+          INPUT_TARGET_BRANCH: ${{ inputs.target_branch }}
+          INPUT_PATH: ${{ inputs.input_path }}
+          INPUT_PARENT_ISSUE: ${{ inputs.parent_issue }}
+        run: exec .venv/bin/python -I -B -m curation_ingest.ci_step_runner --mode=fetch
+
+      # No GitHub token here: Stage 1 runs inside a --network=none container
+      # and reaches OpenAI and read-only ROR lookups only through the host broker socket.
+      - name: Convert rows in hardened Stage 1 container
+        id: plan
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TARGET_REPO: ${{ github.repository }}
+          OPENAI_MODEL: ${{ (inputs.openai_model != '' && inputs.openai_model != 'auto' && inputs.openai_model) || vars.OPENAI_MODEL || 'gpt-6.1-terra' }}
+          OPENAI_REASONING_EFFORT: ${{ inputs.reasoning_effort || vars.OPENAI_REASONING_EFFORT || 'medium' }}
+          OPENAI_SPEND_LIMIT_CENTS: ${{ vars.OPENAI_SPEND_LIMIT_CENTS || '100' }}
+          OPENAI_BATCH_SPEND_LIMIT_CENTS: ${{ vars.OPENAI_BATCH_SPEND_LIMIT_CENTS || '250' }}
+          OPENAI_PROMPT_CACHE_TTL: ${{ vars.OPENAI_PROMPT_CACHE_TTL || '30m' }}
+          OPENAI_SERVICE_TIER: ${{ inputs.service_tier || vars.OPENAI_SERVICE_TIER || '' }}
+        run: exec .venv/bin/python -I -B -m curation_ingest.ci_step_runner --mode=plan
+
+      # No OpenAI key here: Stage 2 independently re-verifies, attests, and creates issues.
+      - name: Re-verify, attest, and create GitHub issues
+        id: apply
+        env:
+          PYTHONUNBUFFERED: '1'
+          GITHUB_TOKEN: ${{ github.token }}
+          TARGET_REPO: ${{ github.repository }}
+          INPUT_CREATE_PROJECT_ISSUE: ${{ inputs.create_project_issue }}
+          INPUT_PROJECT_TITLE: ${{ inputs.project_title }}
+          INPUT_MAX_CREATE_ISSUES: ${{ inputs.max_create_issues }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          OPENAI_MODEL: ${{ (inputs.openai_model != '' && inputs.openai_model != 'auto' && inputs.openai_model) || vars.OPENAI_MODEL || 'gpt-6.1-terra' }}
+        run: exec .venv/bin/python -I -B -m curation_ingest.ci_step_runner --mode=apply
